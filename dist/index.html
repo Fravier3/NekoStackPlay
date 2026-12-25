@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#190c46" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Neko Stack</title>
+    <link rel="manifest" href="./app.webmanifest" />
+    <link rel="icon" href="./192.png" />
+    <link rel="apple-touch-icon" href="./180.png" />
+    <script type="module" crossorigin src="/NekoStackPlay/assets/index-GzOo1iPI.js"></script>
+    <link rel="stylesheet" crossorigin href="/NekoStackPlay/assets/index-eiEGZhtI.css">
+  </head>
+  <body>
+    <canvas aria-label="Toca para apilar sushi"></canvas>
+    <main>
+      <nav>
+        <div id="best">
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="#ffda47"
+              d="M5 2h14v2h4v4q0 6-7 6l-2 2v3h4v3H6v-3h4v-3l-2-2Q1 14 1 8V4h4zm0 4H3q0 6 4 6zm14 0-2 6q4 0 4-6z"
+            /></svg
+          ><span>0</span>
+        </div>
+        <div>
+          <button id="audio" aria-label="Sonido"></button
+          ><button id="menu" aria-label="Cómo jugar">?</button>
+        </div>
+      </nav>
+      <section id="home">
+        <h1>NEKO<b>STACK</b></h1>
+        <footer>
+          <button class="gold" id="play">JUGAR</button
+          ><button id="cats">Mis gatos</button>
+        </footer>
+      </section>
+      <section id="hud" hidden>
+        <output>0</output>
+        <div id="combo"></div>
+        <p>Toca para apilar</p>
+      </section>
+      <dialog>
+        <h2></h2>
+        <article></article>
+        <button class="gold" id="action"></button
+        ><button id="back">Inicio</button>
+      </dialog>
+    </main>
+  </body>
+</html>

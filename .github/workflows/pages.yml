@@ -1,0 +1,38 @@
+name: Publicar Neko Stack
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verificar distribución
+        run: |
+          test -s dist/index.html
+          test -s dist/tokyo.webp
+          node --check dist/sw.js
+          node --check dist/assets/*.js
+          node -e 'const fs=require("fs");for(const f of JSON.parse(fs.readFileSync("dist/app.webmanifest")).icons) fs.accessSync("dist/"+f.src)'
+          test -z "$(find dist -name '*.map' -o -name '.env*')"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
